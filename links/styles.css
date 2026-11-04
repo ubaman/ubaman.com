@@ -179,3 +179,40 @@ a:focus-visible,button:focus-visible { outline:3px solid #F7A1B8; outline-offset
 .mlbb .link-copy small { color:#D8D6D9; }
 .mlbb-cta { background:#C3073F; color:#fff; }
 .link-card.mlbb:hover,.link-card.mlbb:focus-visible { border-color:#F0547D; box-shadow:0 0 30px #C3073F45,inset 0 0 28px #C3073F12; }
+
+/* BONOXS campaign */
+.link-card.bonoxs {
+  --brand: #ffda00;
+  isolation: isolate;
+  min-height: 112px;
+  border: 1px solid #a98d18;
+  background: repeating-linear-gradient(120deg, transparent 0 13px, #ffda0008 13px 15px),
+    linear-gradient(110deg, #161611 35%, #302b11 78%, #52430d);
+}
+.link-card.bonoxs::before {
+  inset: 0;
+  width: auto;
+  background: linear-gradient(110deg, transparent 38%, #fff3a61c 50%, transparent 62%);
+  box-shadow: none;
+  transform: translateX(-110%);
+  pointer-events: none;
+}
+.bonoxs .link-icon {
+  background: var(--brand);
+  color: #181810;
+  border-radius: 12px 4px;
+  font: italic 900 30px/1 var(--display);
+  box-shadow: 3px 3px 0 #816e0e;
+}
+.bonoxs .link-copy strong { color: var(--brand); font-size: clamp(24px, 5vw, 34px); }
+.bonoxs .link-copy small { color: #fff6d4; font-size: 12px; white-space: normal; }
+.bonoxs .link-arrow { background: var(--brand); color: #17170c; }
+.link-card.bonoxs:focus-visible { outline: 3px solid #ffe966; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .link-card.bonoxs::before { animation: bonoxs-sweep 2.4s ease-in-out 2; }
+  .link-card.bonoxs:is(:hover, :focus-visible) .link-arrow { transform: translate(2px, -2px); }
+}
+@keyframes bonoxs-sweep {
+  0%, 18% { transform: translateX(-110%); }
+  85%, 100% { transform: translateX(110%); }
+}
