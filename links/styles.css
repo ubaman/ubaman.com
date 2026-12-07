@@ -216,3 +216,39 @@ a:focus-visible,button:focus-visible { outline:3px solid #F7A1B8; outline-offset
   0%, 18% { transform: translateX(-110%); }
   85%, 100% { transform: translateX(110%); }
 }
+
+/* Primary streaming channel */
+.kick-label { color: #a5ff79; }
+.link-card.kick-hero {
+  --brand: #53fc18;
+  grid-template-columns: minmax(0, 1fr) 110px;
+  min-height: 240px;
+  padding: 28px;
+  border: 1px solid #53fc18;
+  background: radial-gradient(ellipse at 100% 0%, #53fc1833, transparent 65%), #0c160e;
+  box-shadow: 0 12px 36px #0005, inset 0 0 35px #53fc1808;
+}
+.kick-hero .link-copy { grid-column: 1; grid-row: 1; }
+.kick-logo { grid-column: 2; grid-row: 1; align-self: center; display: grid; place-items: center; width: 110px; height: 110px; border-radius: 24px; background: #53fc18; color: #0c160e; transform: rotate(-6deg); box-shadow: 8px 8px 0 #53fc1826; }
+.kick-logo svg { width: 80px; height: 80px; }
+.kick-eyebrow { display: block; margin-bottom: 12px; color: #a5ff79; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; }
+.kick-hero .link-copy strong { color: #53fc18; font-size: clamp(38px, 8vw, 58px); line-height: .98; }
+.kick-hero .link-copy small { margin-top: 12px; color: #e0eade; font-size: 12px; line-height: 1.65; white-space: normal; overflow: visible; }
+.kick-cta { display: inline-flex; align-items: center; gap: 22px; min-height: 44px; margin-top: 20px; padding: 10px 18px; border-radius: 8px; background: #53fc18; color: #0c160e; font-size: 12px; font-weight: 800; }
+.kick-cta span { font-size: 22px; line-height: 1; }
+.link-card.kick-hero::before { inset: 0; width: auto; background: linear-gradient(110deg, transparent 35%, #baff9815 50%, transparent 65%); box-shadow: none; transform: translateX(-120%); pointer-events: none; }
+.link-card.kick-hero:is(:hover, :focus-visible) { border-color: #baff98; box-shadow: 0 10px 40px #53fc1826; }
+.link-card.kick-hero:focus-visible { outline-color: #53fc18; }
+@media (prefers-reduced-motion: no-preference) {
+  .kick-hero::before { animation: kick-shine 2.4s ease-in-out 2; }
+  .kick-logo { transition: transform .25s ease; }
+  .kick-hero:hover .kick-logo { transform: rotate(0deg) scale(1.04); }
+}
+@keyframes kick-shine { to { transform: translateX(120%); } }
+@media (max-width: 520px) {
+  .link-card.kick-hero { grid-template-columns: minmax(0, 1fr) 58px; gap: 12px; min-height: 240px; padding: 22px 18px; }
+  .kick-logo { width: 58px; height: 58px; border-radius: 13px; align-self: start; margin-top: 26px; }
+  .kick-logo svg { width: 44px; height: 44px; }
+  .kick-hero .link-copy small { font-size: 11px; }
+  .kick-eyebrow { font-size: 9px; letter-spacing: 1px; }
+}
