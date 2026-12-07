@@ -9,41 +9,48 @@
 
 * { box-sizing: border-box; }
 html { min-width: 320px; min-height: 100%; }
-body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--white); background: #1A1A1D; font-family: var(--body); }
+body { min-width: 320px; min-height: 100vh; margin: 0; overflow-x: hidden; color: var(--white); background: #09090c; font-family: var(--body); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 
+
 .ambient-background {
-  --pointer-x: 0px;
-  --pointer-y: 0px;
   position: fixed;
-  inset: -4%;
+  inset: 0;
   z-index: 0;
-  background-image:
-    linear-gradient(180deg,rgba(26,26,29,.76),rgba(26,26,29,.97) 72%,#1A1A1D),
-    radial-gradient(circle at 50% 12%,rgba(195,7,63,.1),transparent 36%),
-    url("/assets/fondo-pagina.jpg");
-  background-size: cover;
-  background-position: center top;
-  transform: translate3d(var(--pointer-x),var(--pointer-y),0) scale(1.08);
-  transform-origin: center;
-  filter: saturate(.82);
+  overflow: hidden;
   pointer-events: none;
-  will-change: transform;
-  animation: float-background 18s ease-in-out infinite alternate;
+  background:
+    radial-gradient(ellipse at 0% 100%, #9b160e55, transparent 55%),
+    radial-gradient(ellipse at 100% 65%, #950b2440, transparent 50%),
+    radial-gradient(ellipse at 50% 0%, #6b10252b, transparent 55%),
+    #09090c;
 }
+.ambient-background::before,
 .ambient-background::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,.65) .65px,transparent .65px);
-  background-size: 7px 7px;
-  opacity: .08;
-  mask-image: linear-gradient(to bottom,#000000,transparent 70%);
+  inset: -60px 0;
+  background:
+    radial-gradient(circle at 7% 88%, #ff713b 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 43%, #e64225 0 1px, transparent 2px),
+    radial-gradient(circle at 28% 72%, #ffab60 0 1px, transparent 2px),
+    radial-gradient(circle at 43% 95%, #eb4027 0 1.5px, transparent 3px),
+    radial-gradient(circle at 62% 55%, #ff713b 0 1px, transparent 2px),
+    radial-gradient(circle at 77% 81%, #ffab60 0 1px, transparent 2px),
+    radial-gradient(circle at 91% 32%, #f54d33 0 1px, transparent 2px),
+    radial-gradient(circle at 96% 94%, #ff713b 0 1.5px, transparent 3px);
+  opacity: .42;
 }
-@keyframes float-background {
-  from { transform: translate3d(calc(var(--pointer-x) - 6px),calc(var(--pointer-y) - 4px),0) scale(1.08); }
-  to { transform: translate3d(calc(var(--pointer-x) + 6px),calc(var(--pointer-y) + 5px),0) scale(1.095); }
+.ambient-background::after { transform: translateY(35px) scaleX(-1); opacity: .25; }
+@media (prefers-reduced-motion: no-preference) {
+  .ambient-background::before { animation: rising-embers 14s linear infinite; }
+  .ambient-background::after { animation: rising-embers 19s linear -9s infinite reverse; }
+}
+@keyframes rising-embers {
+  0% { transform: translate3d(0, 45px, 0); opacity: 0; }
+  20%, 75% { opacity: .42; }
+  100% { transform: translate3d(14px, -70px, 0); opacity: 0; }
 }
 
 .link-hub { position: relative; z-index: 1; width: min(100% - 28px,680px); margin: 0 auto; padding: 22px 0 36px; }
@@ -54,7 +61,6 @@ button { font: inherit; }
 .profile-photo span { position: absolute; right: -3px; bottom: 6px; width: 18px; height: 18px; border: 4px solid #1B1B1E; border-radius: 50%; background: #F0547D; box-shadow: 0 0 14px rgba(240,84,125,.65); }
 .eyebrow { margin: 0 0 7px; color: #ABABAE; font-size: 8px; font-weight: 900; letter-spacing: 2.2px; }
 .profile h1 { margin: 0; font: 400 clamp(76px,18vw,108px)/.78 var(--display); letter-spacing: 2px; background: linear-gradient(105deg,#FFFFFF 12%,#F0547D 55%,#F0547D); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.handle { margin: 14px 0 0; color: var(--cyan); font-size: 10px; font-weight: 900; letter-spacing: 2px; }
 .bio { max-width: 480px; margin: 13px auto 0; color: #B6B6B9; font-size: 12px; line-height: 1.65; }
 
 .links-list { display: grid; gap: 10px; }
@@ -240,12 +246,11 @@ a:focus-visible,button:focus-visible { outline:3px solid #F7A1B8; outline-offset
   padding: 12px 6px 2px;
   text-align: center;
 }
-.profile-photo { grid-column: 1; grid-row: 1 / 4; width: 54px; height: 54px; margin: 0; border-radius: 17px; transform: none; }
+.profile-photo { grid-column: 1; grid-row: 1 / 3; width: 54px; height: 54px; margin: 0; border-radius: 17px; transform: none; }
 .profile-photo img { border-radius: 14px; border-width: 2px; }
 .profile-photo span { width: 12px; height: 12px; border-width: 3px; }
 .profile .eyebrow { grid-column: 2; margin: 0 0 4px; font-size: 7px; letter-spacing: 1px; }
 .profile h1 { grid-column: 2; font-size: 42px; line-height: 1; letter-spacing: 2px; }
-.profile .handle { grid-column: 2; margin: 3px 0 0; color: #ef93ad; font-size: 9px; letter-spacing: 1.5px; }
 .profile .bio { grid-column: 1 / -1; max-width: 360px; margin: 10px auto 0; font-size: 11px; line-height: 1.4; }
 .link-card.twitch {
   --brand: #9146ff;
