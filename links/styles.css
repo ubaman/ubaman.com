@@ -96,9 +96,6 @@ button { font: inherit; }
 .instagram { --brand: #F0547D; }
 .facebook { --brand: #F0547D; }
 
-footer { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 34px 0 8px; color: #707073; font-size: 8px; font-weight: 900; letter-spacing: 1.4px; }
-footer a { color: #9A9A9D; transition: color .2s ease; }
-footer a:hover { color: var(--cyan); }
 
 @media (max-width: 520px) {
   .link-hub { width: min(100% - 18px,680px); padding-top: 10px; }
@@ -259,3 +256,11 @@ a:focus-visible,button:focus-visible { outline:3px solid #F7A1B8; outline-offset
 .twitch .link-icon { background: #9146ff; border-color: #b88aff; }
 .twitch .link-icon img { filter: brightness(0) invert(1); }
 .twitch .link-arrow { background: #9146ff; color: #fff; }
+
+/* Standalone link hub */
+.link-hub { width: min(100% - 28px, 560px); padding: 24px 0 28px; }
+.profile { padding-top: 0; }
+.group-label { margin-top: 14px; }
+@media (max-width: 520px) {
+  .link-hub { width: calc(100% - 24px); padding-top: 20px; }
+}
