@@ -236,7 +236,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #F7A1B8; outline-offset
 /* Centered compact profile */
 .profile {
   display: grid;
-  grid-template-columns: 54px auto;
+  grid-template-columns: 54px minmax(0, 1fr) 54px;
   justify-content: center;
   align-items: center;
   column-gap: 12px;
